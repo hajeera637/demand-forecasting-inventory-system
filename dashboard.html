@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+Demand Forecasting & Inventory Management System
+</h1>
+
+<!-- ANALYTICS -->
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Sales</h3>
+        <p>₹ {{ total_sales }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Average Sales</h3>
+        <p>₹ {{ average_sales }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Prediction</h3>
+        <p>₹ {{ predicted_sales }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Total Products</h3>
+        <p>{{ total_products }}</p>
+    </div>
+
+</div>
+
+<!-- ADD DATA -->
+
+<div class="section">
+
+<h2>Add Data</h2>
+
+<form action="/dashboard" method="POST">
+
+    <select name="product" required>
+
+        <option>Apple AirPods Pro</option>
+        <option>Samsung Galaxy Buds</option>
+        <option>Sony Headphones</option>
+        <option>Dell XPS Laptop</option>
+        <option>Apple Watch Ultra</option>
+        <option>GoPro Hero 12</option>
+        <option>Logitech MX Master</option>
+        <option>JBL PartyBox</option>
+        <option>Ultra HD Monitor</option>
+        <option>4K Webcam</option>
+
+    </select>
+
+    <input
+    type="number"
+    name="bill"
+    placeholder="Bill Amount"
+    required>
+
+    <input
+    type="number"
+    name="tip"
+    placeholder="Tip Amount"
+    required>
+
+    <input
+    type="date"
+    name="day"
+    required>
+
+    <button type="submit">
+        Add Data
+    </button>
+
+</form>
+
+</div>
+
+<!-- FILTER -->
+
+<div class="section">
+
+<h2>Filter Data</h2>
+
+<form action="/dashboard" method="GET">
+
+    <input
+    type="date"
+    name="filter_day">
+
+    <button type="submit">
+        Filter
+    </button>
+
+    <a href="/dashboard">
+        Reset
+    </a>
+
+</form>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="section">
+
+<h2>Search Product</h2>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Product..."
+onkeyup="searchTable()">
+
+</div>
+
+<!-- TOP PRODUCT -->
+
+<div class="section">
+
+<h2>Top Selling Product</h2>
+
+<p>{{ top_product }}</p>
+
+</div>
+
+<!-- LOWEST PRODUCT -->
+
+<div class="section">
+
+<h2>Lowest Selling Product</h2>
+
+<p>{{ lowest_product }}</p>
+
+</div>
+
+<!-- RECOMMENDATION -->
+
+<div class="section">
+
+<h2>Inventory Recommendation</h2>
+
+<p>{{ recommendation }}</p>
+
+</div>
+
+<!-- RECENT -->
+
+<div class="section">
+
+<h2>Recent Activity</h2>
+
+<p>{{ latest_product }}</p>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="section">
+
+<h2>Sales Table</h2>
+
+<table id="salesTable">
+
+<tr>
+
+    <th>ID</th>
+    <th>Product</th>
+    <th>Bill</th>
+    <th>Tip</th>
+    <th>Date</th>
+
+</tr>
+
+{% for row in data %}
+
+<tr>
+
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+    <td>{{ row[2] }}</td>
+    <td>{{ row[3] }}</td>
+    <td>{{ row[4] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- BAR CHART -->
+
+<div class="section">
+
+<h2>Sales Trend</h2>
+
+<img
+src="{{ url_for('static', filename='graph.png') }}"
+width="100%">
+
+</div>
+
+<!-- PIE CHART -->
+
+<div class="section">
+
+<h2>Sales Distribution</h2>
+
+<img
+src="{{ url_for('static', filename='pie.png') }}"
+width="50%">
+
+</div>
+
+</div>
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+function searchTable() {
+
+    let input =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+
+    let table =
+    document.getElementById("salesTable");
+
+    let rows =
+    table.getElementsByTagName("tr");
+
+    for (let i = 1; i < rows.length; i++) {
+
+        let product =
+        rows[i].getElementsByTagName("td")[1];
+
+        if (product) {
+
+            let text =
+            product.textContent || product.innerText;
+
+            if (
+                text.toLowerCase().indexOf(input) > -1
+            ) {
+
+                rows[i].style.display = "";
+
+            } else {
+
+                rows[i].style.display = "none";
+            }
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
